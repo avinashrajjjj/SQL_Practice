@@ -1,1 +1,1 @@
-SHOW DATABASES;
+use information_schema;
