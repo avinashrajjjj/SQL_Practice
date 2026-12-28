@@ -1,1 +1,1 @@
-use information_schema;
+show tables from startersql;
