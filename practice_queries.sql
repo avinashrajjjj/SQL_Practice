@@ -2,6 +2,17 @@
 -- from orders
 -- where status = 'delivered';
 
-select min(total_amount) as smallest_order, max(total_amount) as largest_order
-from orders
-WHERE status = 'delivered';
+-- select min(total_amount) as smallest_order, max(total_amount) as largest_order
+-- from orders
+-- WHERE status = 'delivered';
+
+-- SELECT COUNT(discount_pct) AS orders_with_discount
+-- FROM orders;
+
+-- SELECT AVG(COALESCE(discount_pct, 0)) as avg_discount_all
+-- from orders;
+
+-- SELECT customer_id, COUNT(*) AS num_orders
+-- FROM orders
+-- GROUP BY customer_id
+-- ORDER BY num_orders DESC ;
