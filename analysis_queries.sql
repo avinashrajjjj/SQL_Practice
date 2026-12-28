@@ -1,1 +1,1 @@
-show tables from startersql;
+select * from users;
