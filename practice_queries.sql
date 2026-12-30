@@ -39,12 +39,16 @@
 -- GROUP BY category
 -- order BY avg_price DESC;
 
-SELECT category, AVG(price) as avg_price
-from products
-GROUP BY category
-HAVING avg(price) > 35;
+-- SELECT category, AVG(price) as avg_price
+-- from products
+-- GROUP BY category
+-- HAVING avg(price) > 35; 
 
-
+-- SELECT customer_id, COUNT(*) as delivered_orders
+-- FROM orders
+-- where status = 'delivered'
+-- group by customer_id
+-- having count(*) >= 2;
 
 
 
