@@ -16,3 +16,13 @@
 -- FROM orders
 -- GROUP BY customer_id
 -- ORDER BY num_orders DESC ;
+
+
+-- SELECT status, COUNT(*), SUM(total_amount) 
+-- FROM orders GROUP BY status;
+
+-- SELECT category, COUNT(*) FROM products GROUP BY category;
+
+-- SELECT customer_id, COUNT(*) FROM orders 
+-- GROUP BY customer_id HAVING COUNT(*) >= 2;
+
