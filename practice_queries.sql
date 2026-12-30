@@ -26,3 +26,26 @@
 -- SELECT customer_id, COUNT(*) FROM orders 
 -- GROUP BY customer_id HAVING COUNT(*) >= 2;
 
+-- SELECT category, AVG(price) FROM products GROUP BY category;
+
+-- SELECT status, SUM(total_amount), COUNT(*) FROM orders GROUP BY STATUS;
+
+-- SELECT category, COUNT(*) AS num_products
+-- FROM products
+-- GROUP BY category;
+
+-- SELECT category, ROUND(AVG(price),2) as avg_price
+-- from products
+-- GROUP BY category
+-- order BY avg_price DESC;
+
+SELECT category, AVG(price) as avg_price
+from products
+GROUP BY category
+HAVING avg(price) > 35;
+
+
+
+
+
+
