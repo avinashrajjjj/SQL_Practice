@@ -55,9 +55,15 @@
 -- GROUP BY product_id
 -- ORDER BY units_sold DESC;
 
-SELECT product_id, SUM(quantity) AS units_sold
-FROM order_items
-GROUP BY product_id
-HAVING SUM(quantity) >= 5;
+-- SELECT product_id, SUM(quantity) AS units_sold
+-- FROM order_items
+-- GROUP BY product_id
+-- HAVING SUM(quantity) >= 5;
 
+SELECT customer_id, sum(total_amount) as delivered_spend
+from orders
+WHERE status = 'delivered'
+GROUP BY customer_id
+HAVING sum(total_amount) > 100
+ORDER BY delivered_spend DESC;
 
