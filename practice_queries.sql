@@ -60,10 +60,15 @@
 -- GROUP BY product_id
 -- HAVING SUM(quantity) >= 5;
 
-SELECT customer_id, sum(total_amount) as delivered_spend
-from orders
-WHERE status = 'delivered'
-GROUP BY customer_id
-HAVING sum(total_amount) > 100
-ORDER BY delivered_spend DESC;
+-- SELECT customer_id, sum(total_amount) as delivered_spend
+-- from orders
+-- WHERE status = 'delivered'
+-- GROUP BY customer_id
+-- HAVING sum(total_amount) > 100
+-- ORDER BY delivered_spend DESC;
 
+-- SELECT category, AVG(price) AS avg_price
+-- FROM products
+-- GROUP BY category
+-- HAVING AVG(price) < 200
+-- order by avg_price DESC;
