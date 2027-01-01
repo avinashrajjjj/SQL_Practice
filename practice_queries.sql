@@ -72,3 +72,8 @@
 -- GROUP BY category
 -- HAVING AVG(price) < 200
 -- order by avg_price DESC;
+
+SELECT o.order_id, c.first_name, o.total_amount
+FROM orders AS o
+INNER JOIN customers AS c
+        ON o.customer_id = c.customer_id;
