@@ -42,12 +42,49 @@
 -- ORDER BY units_sold DESC;
 
 -- Orders with the customer's name and city
-SELECT o.order_id, c.first_name, c.city, o.total_amount
-FROM orders AS o
-INNER JOIN customers AS c ON o.customer_id = c.customer_id;
+-- SELECT o.order_id, c.first_name, c.city, o.total_amount
+-- FROM orders AS o
+-- INNER JOIN customers AS c ON o.customer_id = c.customer_id;
 
 -- Delivered orders from London customers
-SELECT o.order_id, c.first_name, o.total_amount
-FROM orders AS o
-INNER JOIN customers AS c ON o.customer_id = c.customer_id
-WHERE c.city = 'London' AND o.status = 'delivered';
+-- SELECT o.order_id, c.first_name, o.total_amount
+-- FROM orders AS o
+-- INNER JOIN customers AS c ON o.customer_id = c.customer_id
+-- WHERE c.city = 'London' AND o.status = 'delivered';
+
+-- Each order line with the product name
+-- SELECT oi.order_id, p.product_name, oi.quantity
+-- FROM order_items as oi
+-- INNER JOIN products as p on p.product_id = oi.product_id;
+
+-- Delivered revenue per city
+-- SELECT c.city, sum(o.total_amount) as revenue
+-- FROM customers as C
+-- INNER JOIN orders as o ON c.customer_id = o.customer_id
+-- WHERE o.status = 'delivered'
+-- GROUP BY c.city
+-- ORDER BY revenue DESC;
+
+-- Premium vs non-premium delivered revenue
+-- SELECT c.is_premium, sum(o.total_amount) as delivered_revenue
+-- from customers as C
+-- INNER JOIN orders as o on o.customer_id = c.customer_id
+-- WHERE o.status = 'DELIVERED'
+-- GROUP BY c.is_premium
+-- ORDER BY delivered_revenue DESC;
+
+-- Customers with 2 or more orders, by name
+-- SELECT C.first_name, COUNT(*) AS num_orders
+-- FROM customers AS c
+-- INNER JOIN Orders AS o ON c.customer_id = o.customer_id
+-- GROUP BY c.customer_id, c.first_name
+-- HAVING COUNT(*) >= 2
+-- ORDER BY num_orders DESC;
+
+-- Revenue per product category (quantity × unit price)
+-- SELECT P.category, sum(oi.quantity * oi.unit_price) as line_revenue
+-- FROM order_items as oi
+-- INNER JOIN products as p on p.product_id = oi.product_id
+-- GROUP BY p.category
+-- ORDER BY line_revenue DESC;
+
