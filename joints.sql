@@ -88,3 +88,26 @@
 -- GROUP BY p.category
 -- ORDER BY line_revenue DESC;
 
+-- Which customers bought Electronics?
+-- SELECT DISTINCT c.first_name
+-- FROM customers AS c
+-- JOIN orders      AS o  ON c.customer_id = o.customer_id
+-- JOIN order_items AS oi ON o.order_id    = oi.order_id
+-- JOIN products    AS p  ON oi.product_id = p.product_id
+-- WHERE p.category = 'Electronics';
+
+-- Everything Aarav bought
+-- SELECT o.order_id, p.product_name, oi.quantity
+-- FROM Customers as C
+-- JOIN Orders as o on c.customer_id = o.customer_id
+-- JOIN order_items as oi on oi.order_id = o.order_id
+-- JOIN products as p on p.product_id = oi.product_id
+-- WHERE c.first_name = 'aarav'
+-- ORDER BY o.order_id;
+
+-- Orders that included low-stock products
+-- SELECT oi.order_id, p.product_name, p.stock_qty
+-- FROM order_items as oi
+-- INNER JOIN products as p on p.product_id = oi.product_id
+-- WHERE p.stock_qty < 30
+-- ORDER BY oi.order_id; 
