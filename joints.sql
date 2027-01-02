@@ -32,9 +32,22 @@
 -- GROUP BY c.customer_id, c.first_name
 -- ORDER BY num_orders DESC;
 
-SELECT p.product_name, sum(oi.quantity) as units_sold
-FROM order_items as oi
-INNER JOIN products as p
-on oi.product_id = p.product_id
-GROUP BY p.product_id, p.product_name
-ORDER BY units_sold DESC;
+-- How many units have we sold in each product category, 
+-- with the best category first?
+-- SELECT p.product_name, sum(oi.quantity) as units_sold
+-- FROM order_items as oi
+-- INNER JOIN products as p
+-- on oi.product_id = p.product_id
+-- GROUP BY p.product_id, p.product_name
+-- ORDER BY units_sold DESC;
+
+-- Orders with the customer's name and city
+SELECT o.order_id, c.first_name, c.city, o.total_amount
+FROM orders AS o
+INNER JOIN customers AS c ON o.customer_id = c.customer_id;
+
+-- Delivered orders from London customers
+SELECT o.order_id, c.first_name, o.total_amount
+FROM orders AS o
+INNER JOIN customers AS c ON o.customer_id = c.customer_id
+WHERE c.city = 'London' AND o.status = 'delivered';
